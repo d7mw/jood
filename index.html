@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17152b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>جود - رفيقتك الذكية</title>
+<style>
+:root{--bg:#17152b;--card:#24213e;--pink:#ff86b7;--cyan:#8ce7f1;--txt:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 15%,#39305e,var(--bg) 62%);color:var(--txt);font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,560px);padding:22px 18px 34px;display:flex;flex-direction:column;align-items:center;gap:16px}
+h1{margin:8px 0 0;font-size:30px} .sub{margin:0;color:#c8c4df}
+.stage{width:100%;background:linear-gradient(145deg,#302b50,#211e39);border:1px solid #514a77;border-radius:28px;padding:24px 16px 18px;display:flex;flex-direction:column;align-items:center;box-shadow:0 18px 55px #09081788}
+.avatar{width:210px;height:230px;position:relative;display:flex;justify-content:center;align-items:center;animation:float 3s ease-in-out infinite}
+.hair{position:absolute;width:170px;height:194px;background:#33213b;border-radius:48% 48% 42% 42%;top:13px;box-shadow:inset -10px -4px #1c162a}
+.face{position:absolute;width:142px;height:164px;top:34px;background:linear-gradient(145deg,#ffd9c8,#f4adab);border-radius:48% 48% 46% 46%;box-shadow:inset -8px -3px #e99c9e}
+.fringe{position:absolute;top:25px;width:145px;height:67px;background:#33213b;border-radius:55% 50% 30% 20%;clip-path:polygon(0 0,100% 0,94% 67%,77% 43%,65% 90%,48% 48%,31% 85%,19% 47%,4% 78%)}
+.eye{position:absolute;top:105px;width:13px;height:19px;border-radius:50%;background:#34233a;box-shadow:inset 0 3px 0 #fff;transition:.2s}
+.eye.l{right:76px}.eye.r{left:76px}
+.blush{position:absolute;top:143px;width:23px;height:10px;background:#f18d9d88;border-radius:50%}.blush.l{right:43px}.blush.r{left:43px}
+.mouth{position:absolute;top:151px;width:24px;height:10px;border-bottom:3px solid #a94e67;border-radius:0 0 50% 50%}
+.spark{position:absolute;color:var(--cyan);font-size:24px}.s1{top:30px;right:8px}.s2{bottom:28px;left:3px}
+@keyframes float{50%{transform:translateY(-7px)}}
+.status{margin:8px 0 0;color:var(--cyan);font-size:14px}
+.bubble{width:100%;background:#17152b99;border:1px solid #4b456e;border-radius:18px;padding:14px;min-height:56px;line-height:1.7;text-align:center}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+button{border:0;border-radius:15px;padding:14px 10px;font-size:15px;font-weight:700;background:var(--pink);color:#27172b}
+button.secondary{background:#3b365e;color:white;border:1px solid #635b8b}
+button:active{transform:scale(.98)}
+.panel{width:100%;background:var(--card);padding:15px;border-radius:18px;border:1px solid #49436a}
+label{display:block;margin-bottom:8px;color:#ddd8f4}input{width:100%;padding:13px;border-radius:12px;border:1px solid #625b85;background:#17152b;color:white;font-size:16px}
+.send{width:100%;margin-top:9px}
+.note{font-size:12px;line-height:1.7;color:#c3bfd8;text-align:center}
+video{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>جود ✨</h1><p class="sub">رفيقتك اللطيفة</p>
+  <section class="stage">
+    <div class="avatar" aria-label="وجه جود الكرتوني">
+      <div class="hair"></div><div class="face"></div><div class="fringe"></div>
+      <div class="eye l"></div><div class="eye r"></div><div class="blush l"></div><div class="blush r"></div><div class="mouth"></div>
+      <span class="spark s1">✦</span><span class="spark s2">✧</span>
+    </div>
+    <div class="status" id="status">أنا جود، قولي «يا جود» وابدئي نتكلم 💗</div>
+    <div class="bubble" id="reply">هلا! أنا هنا أسمعك. اضغطي زر التحدث وخلينا نسولف.</div>
+  </section>
+  <div class="controls">
+    <button id="talk">🎙️ تحدثي معي</button>
+    <button class="secondary" id="camera">📷 تشغيل الكاميرا</button>
+    <button class="secondary" id="stop">⏹ إيقاف الاستماع</button>
+    <button class="secondary" id="install" hidden>➕ إضافة للشاشة الرئيسية</button>
+  </div>
+  <section class="panel">
+    <label for="message">أو اكتبي لجود</label>
+    <input id="message" placeholder="اكتبي رسالتك هنا..." autocomplete="off">
+    <button class="send" id="send">إرسال 💬</button>
+  </section>
+  <p class="note">النسخة المجانية التجريبية: تعمل من المتصفح. الصوت والكاميرا يحتاجان موافقتك، وقد يختلف دعم التعرف على الكلام حسب المتصفح واللغة. هذه النسخة ليست ذكاءً اصطناعياً متصلاً بالإنترنت؛ ردودها محلية وبسيطة.</p>
+  <video id="video" playsinline autoplay muted></video>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let recognition=null, stream=null, deferredPrompt=null, detector=null, lastFrame=null, motionCooldown=0;
+function say(text){
+  $('reply').textContent=text;
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=1;u.pitch=1.12;
+    const voices=speechSynthesis.getVoices();const ar=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));
+    if(ar)u.voice=ar;speechSynthesis.speak(u);
+  }
+}
+function answer(raw){
+ const t=raw.trim().toLowerCase(); if(!t)return;
+ $('message').value='';
+ let a;
+ if(/السلام|هلا|مرحبا|صباح|مساء/.test(t)) a='يا هلا والله! نورت، وش علومك اليوم؟';
+ else if(/اسمك|من أنت|مين أنت/.test(t)) a='أنا جود، تقدرين تناديني جود أو جو أو جوجو!';
+ else if(/كيفك|شلونك/.test(t)) a='بخير دامك بخير! وش ودك نسولف عنه؟';
+ else if(/تحبين|تحبيني/.test(t)) a='أحب سوالفك ووجودك هنا، خلنا نكمل سوالفنا!';
+ else if(/باي|مع السلامة|تصبحين/.test(t)) a='مع السلامة، لا تطول الغيبة عني! 💗';
+ else if(/جود|جو|جوجو/.test(t)) a='سمّي! أنا معك، قولي وش عندك؟';
+ else a='سمعتك! النسخة المجانية هذي ردودها بسيطة ومحلية، لكن أقدر أسمع كلامك وأرد على التحيات والأسئلة الأساسية. قولي لي أكثر؟';
+ say(a);
+}
+$('send').onclick=()=>answer($('message').value);
+$('message').addEventListener('keydown',e=>{if(e.key==='Enter')answer($('message').value)});
+function startListen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('status').textContent='التعرف على الكلام غير مدعوم هنا. جربي الكتابة أو Safari/Chrome.';return}
+ try{
+  recognition=new SR();recognition.lang='ar-SA';recognition.interimResults=false;recognition.maxAlternatives=1;
+  recognition.onstart=()=>$('status').textContent='أسمعك الآن... تكلمي 💗';
+  recognition.onresult=e=>answer(e.results[0][0].transcript);
+  recognition.onerror=e=>$('status').textContent='تعذر الاستماع: '+e.error;
+  recognition.onend=()=>$('status').textContent='أنا جود، اضغطي تحدثي معي إذا تبين تكملين.';
+  recognition.start();
+ }catch(e){$('status').textContent='ما قدرت أشغل المايك. تأكدي من صلاحية الميكروفون.'}
+}
+$('talk').onclick=startListen;
+$('stop').onclick=()=>{if(recognition)recognition.stop();speechSynthesis.cancel();$('status').textContent='وقفت الاستماع.'};
+$('camera').onclick=async()=>{
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+  $('video').srcObject=stream;await $('video').play();$('status').textContent='الكاميرا شغالة بإذنك. ما يتم حفظ أو إرسال الفيديو.';
+  const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+  detector=setInterval(()=>{
+   const v=$('video');if(v.readyState<2||!v.videoWidth)return;
+   c.width=48;c.height=36;ctx.drawImage(v,0,0,48,36);
+   const d=ctx.getImageData(0,0,48,36).data;let diff=0;
+   if(lastFrame){for(let i=0;i<d.length;i+=16)diff+=Math.abs(d[i]-lastFrame[i])+Math.abs(d[i+1]-lastFrame[i+1])+Math.abs(d[i+2]-lastFrame[i+2]);}
+   lastFrame=d;
+   if(diff>15000&&Date.now()-motionCooldown>12000){motionCooldown=Date.now();$('status').textContent='لاحظت حركة قدامي 👀';}
+  },900);
+ }catch(e){$('status').textContent='ما اشتغلت الكاميرا. افتحي الموقع عبر HTTPS واسمحي بالوصول للكاميرا.'}
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else alert('في الآيفون/الآيباد: افتحي زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».')};
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
